@@ -1,0 +1,31 @@
+# Data and generated artifacts
+**/data/
+**/input/
+**/output/
+**/working/
+*.csv
+*.parquet
+*.feather
+*.npz
+*.joblib
+*.pkl
+
+# Notebook checkpoints and local environments
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
