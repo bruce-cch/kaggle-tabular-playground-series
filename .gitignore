@@ -29,3 +29,9 @@ kaggle.json
 Thumbs.db
 .vscode/
 .idea/
+
+# Raw Kaggle competition CSV files
+**/train.csv
+**/test.csv
+**/train-simple.csv
+**/sample_submission.csv

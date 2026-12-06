@@ -1,69 +1,46 @@
-# Kaggle — Tabular Playground Series Portfolio
+# Tabular Playground Series Portfolio
 
-A collection of machine learning projects developed for Kaggle's **Tabular Playground Series** competitions.
+A collection of practical machine-learning projects for Kaggle's Tabular Playground Series. Each competition folder presents its data, modeling approach, validation evidence, and recorded leaderboard results in a reproducible, reviewable format.
 
-This repository documents competition workflows, exploratory data analysis, feature engineering, model development, validation strategies, ensemble experiments, and leaderboard results. Each competition is maintained as an independent project so that experiments and findings can be reviewed and reproduced.
+## Competition portfolio
 
-## Competition Portfolio
+| Competition | Problem | Leaderboard result as documented | Local validation result |
+|---|---|---|---|
+| S6E09 | Predicting Electric Vehicle Purchase | 0.94113 (metric and board type not recorded) | Not recorded |
+| S6E10 | Predicting Airline Satisfaction | 0.95862 (metric and board type not recorded) | Not recorded |
+| S6E11 | Predicting Credit Card Fraud | 0.94700, V3 (leaderboard metric and board type not specified in the project README) | Meta CV ROC-AUC 0.946691; the S6E11 project documents a fold-overlap leakage caveat |
+| S6E12 | Predicting Employee Attrition | Public ROC-AUC 0.83673, Baseline v1 | Selection CV ROC-AUC 0.83526893; independent holdout ROC-AUC 0.83570856 |
 
-| Competition | Problem | Kaggle Score |
-|---|---|---:|
-| S6E09 | Predicting Electric Vehicle Purchase | **0.94113** |
-| S6E10 | Predicting Airline Satisfaction | **0.95862** |
-| S6E10 | Predicting Credit Card Fraud | **0.94700** |
+The S6E09 and S6E10 values preserve the portfolio's previous score entries; their metric and leaderboard type were not documented. Leaderboard scores and local validation results are separate evaluations and should not be compared as if they shared the same rows or protocol. S6E12's public notebook is prepared in this repository but has not yet been published on Kaggle.
 
-> Scores are the results currently recorded for this portfolio. The evaluation metric and leaderboard type (Public or Private) should be documented in each competition's project README when confirmed.
-
-## Repository Structure
+## Repository structure
 
 ```text
 Tabular Playground Series/
-│
-├── README.md
-├── .gitignore
-│
-├── S6E09 Predicting Electric Vehicle Purchase/
-│   ├── README.md
-│   ├── notebooks/
-│   ├── src/
-│   └── docs/
-│
-├── S6E10 Predicting Airline Satisfaction/
-│   ├── README.md
-│   ├── notebooks/
-│   ├── src/
-│   └── docs/
-│
-└── S6E10 Predicting Credit Card Fraud/
-    ├── README.md
-    ├── notebooks/
-    ├── src/
-    └── docs/
+??? README.md
+??? S6E11 Predicting Credit Card Fraud/
+?   ??? README.md
+?   ??? KAGGLE_NOTEBOOK_DESCRIPTION.md
+?   ??? PUBLICATION_CHECKLIST.md
+?   ??? playground-s6e11-stacking-public.ipynb
+?   ??? playground-s6e11-stacking.ipynb
+?   ??? src/playground_s6e11_stacking.py
+?   ??? docs/EXPERIMENT_ANALYSIS.md
+??? S6E12 Predicting Employee Attrition/
+    ??? README.md
+    ??? KAGGLE_NOTEBOOK_DESCRIPTION.md
+    ??? notebooks/s6e12_predicting_employee_attrition_public.ipynb
+    ??? docs/METHODOLOGY_AND_RESULTS.md
 ```
 
-The directory names above are an initial organizational proposal. They can be aligned with the exact competition identifiers and titles before the repository is made public.
+The earlier S6E09 and S6E10 score entries are retained above, but those project files are not present in this checkout. S6E12's public notebook is self-contained and includes its model implementation inline; no dataset, model binary, or private source package is included.
 
-## Project Documentation
+## Engineering and reproducibility
 
-Each competition folder should contain the following materials where applicable:
-
-- **README.md** — competition overview, dataset summary, approach, key results, and lessons learned.
-- **notebooks/** — Kaggle notebooks and exploratory experiments.
-- **src/** — reusable Python scripts and model implementation.
-- **docs/** — experiment analysis, model comparisons, architecture notes, and improvement plans.
-
-## Engineering Principles
-
-- Keep each competition's data, code, experiments, and results in its own directory.
-- Distinguish local cross-validation results from Kaggle leaderboard scores.
-- Record the evaluation metric, validation strategy, and whether a leaderboard score is Public or Private.
-- Record model configurations, random seeds, runtime, and hardware when available.
-- Preserve meaningful experiment versions instead of silently overwriting previous results.
-- Document limitations, potential data leakage, and reproducibility constraints.
-- Do not commit competition datasets, credentials, API tokens, or other private information.
-
-## About This Portfolio
-
-The goal of this repository is to build a structured record of practical machine learning work, including tabular data analysis, classification, feature preprocessing, gradient-boosting models, linear models, and ensemble learning.
-
-New Tabular Playground Series projects will be added over time using the same documentation structure.
+- Keep competition data out of the repository; use Kaggle's mounted input paths.
+- Record model configuration, target/ID handling, random seeds, validation design, and package/hardware constraints.
+- Fit learned preprocessing within each training fold and align OOF features by row.
+- Report public leaderboard scores separately from cross-validation and holdout results.
+- Preserve prior experiment results and label each new submission by version and date.
+- Validate submission schema, IDs, missing values, and probability ranges before manual upload.
+- State limitations and avoid claims of model superiority unsupported by independent evaluation.
